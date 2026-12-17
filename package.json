@@ -1,0 +1,22 @@
+{
+  "name": "js-redux",
+  "version": "1.0.0",
+  "description": "Predictable state management container with middleware, thunk, and memoized selectors in JavaScript ESM",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "redux",
+    "state-management",
+    "reselect",
+    "middleware",
+    "esm"
+  ],
+  "author": "Valentinus Marvel",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
