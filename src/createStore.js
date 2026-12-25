@@ -118,6 +118,9 @@ export function createStore(reducer, preloadedState, enhancer) {
     if (typeof nextReducer !== "function") {
       throw new TypeError("Expected the nextReducer to be a function.");
     }
+    if (isDispatching) {
+      throw new Error("You may not call store.replaceReducer() while the reducer is executing.");
+    }
     currentReducer = nextReducer;
     dispatch({ type: ActionTypes.REPLACE });
   }

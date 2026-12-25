@@ -4,7 +4,7 @@
  */
 
 function defaultEqualityCheck(a, b) {
-  return a === b;
+  return Object.is(a, b);
 }
 
 function areArgumentsShallowEqual(equalityCheck, prev, next) {

@@ -5,8 +5,11 @@
  */
 
 export function combineReducers(reducers) {
+  if (typeof reducers !== "object" || reducers === null) {
+    throw new TypeError("combineReducers expected a non-null reducers object.");
+  }
   const reducerKeys = Object.keys(reducers);
-  const finalReducers = {};
+  const finalReducers = Object.create(null);
 
   for (let i = 0; i < reducerKeys.length; i++) {
     const key = reducerKeys[i];
@@ -28,8 +31,9 @@ export function combineReducers(reducers) {
       const nextStateForKey = reducer(previousStateForKey, action);
 
       if (typeof nextStateForKey === "undefined") {
+        const actionType = action && typeof action.type !== "undefined" ? String(action.type) : "undefined";
         throw new Error(
-          `Reducer for key "${key}" returned undefined when processing action "${action.type}".`
+          `Reducer for key "${key}" returned undefined when processing action "${actionType}".`
         );
       }
 
@@ -41,4 +45,3 @@ export function combineReducers(reducers) {
     return hasChanged ? nextState : state;
   };
 }
-

@@ -19,6 +19,7 @@ import {
   createAction,
   createReducer,
   createImmutableStateInvariantMiddleware,
+  deepFreeze,
 } from "../src/index.js";
 
 // 1. Core Store & Dispatcher
@@ -473,3 +474,38 @@ test("listener exception isolation prevents a failing listener from blocking oth
 });
 
 
+
+test("createReducer ignores Object.prototype keys like toString and constructor", () => {
+  const reducer = createReducer({ count: 0 }, (builder) => {
+    builder.addCase("INC", (state) => ({ count: state.count + 1 }));
+  });
+  const s1 = reducer(undefined, { type: "toString" });
+  const s2 = reducer(s1, { type: "constructor" });
+  const s3 = reducer(s2, { type: "valueOf" });
+  assert.deepEqual(s3, { count: 0 });
+  assert.deepEqual(reducer(s3, { type: "INC" }), { count: 1 });
+});
+
+test("combineReducers validates input, replaceReducer guards re-entrancy, selector handles NaN, and deepFreeze handles cycles", () => {
+  assert.throws(() => combineReducers(null), TypeError);
+
+  let storeRef = null;
+  const badReducer = (state = 0, action) => {
+    if (action.type === "TRIGGER") {
+      storeRef.replaceReducer((s = 0) => s);
+    }
+    return state;
+  };
+  storeRef = createStore(badReducer);
+  assert.throws(() => storeRef.dispatch({ type: "TRIGGER" }), /replaceReducer/);
+
+  const nanSelector = createSelector([(s) => s.val], (v) => v);
+  nanSelector({ val: Number.NaN });
+  nanSelector({ val: Number.NaN });
+  assert.equal(nanSelector.recomputations(), 1);
+
+  const cyclic = { name: "root" };
+  cyclic.self = cyclic;
+  deepFreeze(cyclic);
+  assert.ok(Object.isFrozen(cyclic));
+});
