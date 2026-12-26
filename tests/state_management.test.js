@@ -137,9 +137,9 @@ test("combineReducers slices state into domain branches", () => {
     visibilityFilter: "SHOW_ALL",
   });
 
-  store.dispatch({ type: "ADD_TODO", text: "Learn BYOX" });
+  store.dispatch({ type: "ADD_TODO", text: "Learn state management" });
   assert.deepEqual(store.getState(), {
-    todos: ["Learn BYOX"],
+    todos: ["Learn state management"],
     visibilityFilter: "SHOW_ALL",
   });
 });

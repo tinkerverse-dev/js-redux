@@ -1,5 +1,8 @@
 # js-redux
 
+[![CI](https://github.com/tinkerverse-dev/js-redux/actions/workflows/ci.yml/badge.svg)](https://github.com/tinkerverse-dev/js-redux/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 A predictable state container, middleware pipeline, and memoized selector toolkit implemented in pure JavaScript ES modules with zero external dependencies.
 
 The library implements `createStore` with re-entrancy guards across `getState`, `subscribe`, `dispatch`, and `replaceReducer`, `combineReducers` with referential-equality preservation, right-to-left `compose`, `applyMiddleware`, thunk middleware with `withExtraArgument`, Reselect-style `createSelector`/`createStructuredSelector` memoization, null-prototype `createReducer`/`createAction` helpers, and recursive `deepFreeze` immutability checks.

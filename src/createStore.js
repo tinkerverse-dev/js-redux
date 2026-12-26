@@ -5,8 +5,8 @@
  */
 
 export const ActionTypes = {
-  INIT: "@@byox/redux/INIT_" + Math.random().toString(36).substring(7),
-  REPLACE: "@@byox/redux/REPLACE_" + Math.random().toString(36).substring(7),
+  INIT: "@@tinkerverse/redux/INIT_" + Math.random().toString(36).substring(7),
+  REPLACE: "@@tinkerverse/redux/REPLACE_" + Math.random().toString(36).substring(7),
 };
 
 function isPlainObject(obj) {
